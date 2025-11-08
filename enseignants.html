@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISE - Gestion des Enseignants</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="enseignants.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-section">
+            <img src="logo-1.png" alt="ISE Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="logo-placeholder" style="display: none;">ISE</div>
+            <div class="logo-text">ISE School</div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Menu Principal</div>
+            <a href="index.html" class="nav-item">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="eleves.html" class="nav-item">
+                <i class="bi bi-people"></i>
+                <span>Gestion Élèves</span>
+            </a>
+            <a href="enseignants.html" class="nav-item active">
+                <i class="bi bi-person-badge"></i>
+                <span>Enseignants</span>
+            </a>
+            <a href="calendrier.html" class="nav-item">
+                <i class="bi bi-calendar3"></i>
+                <span>Calendrier</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Gestion</div>
+            <a href="#" class="nav-item">
+                <i class="bi bi-cash-stack"></i>
+                <span>Paiements</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-bar-chart"></i>
+                <span>Rapports</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-envelope"></i>
+                <span>Messages</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Système</div>
+            <a href="profile.html" class="nav-item">
+                <i class="bi bi-person-circle"></i>
+                <span>Mon Profil</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-gear"></i>
+                <span>Paramètres</span>
+            </a>
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-info">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-details">
+                    <div class="profile-name">Administrateur</div>
+                    <div class="profile-role">ISE Admin</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="toggle-sidebar" id="toggleSidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="searchTeacher" placeholder="Rechercher un enseignant...">
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn">
+                    <i class="bi bi-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="action-btn">
+                    <i class="bi bi-envelope"></i>
+                    <span class="badge">5</span>
+                </button>
+                <button class="action-btn theme-toggle" id="themeToggle">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page Title -->
+        <div class="page-title-section">
+            <h1><i class="bi bi-person-badge"></i> Gestion des Enseignants</h1>
+            <button class="btn-primary" id="addTeacherBtn">
+                <i class="bi bi-person-plus"></i> Ajouter un Enseignant
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-title">Total Enseignants</div>
+                    <div class="stat-icon blue">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+                <div class="stat-value">52</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-check-circle"></i>
+                    <span>Actifs</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-title">Temps Plein</div>
+                    <div class="stat-icon green">
+                        <i class="bi bi-briefcase-fill"></i>
+                    </div>
+                </div>
+                <div class="stat-value">38</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-graph-up"></i>
+                    <span>73% du total</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-title">Temps Partiel</div>
+                    <div class="stat-icon orange">
+                        <i class="bi bi-clock-fill"></i>
+                    </div>
+                </div>
+                <div class="stat-value">14</div>
+                <div class="stat-change">
+                    <i class="bi bi-info-circle"></i>
+                    <span>27% du total</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-title">Heures Total/Sem</div>
+                    <div class="stat-icon purple">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                </div>
+                <div class="stat-value">1,248h</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-arrow-up"></i>
+                    <span>Planifiées</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="chart-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">Répartition par Matière</div>
+                </div>
+                <canvas id="subjectChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">Expérience des Enseignants</div>
+                </div>
+                <canvas id="experienceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+            <div class="filter-group">
+                <label><i class="bi bi-funnel"></i> Matière:</label>
+                <select id="filterSubject" class="filter-select">
+                    <option value="all">Toutes les matières</option>
+                    <option value="Mathématiques">Mathématiques</option>
+                    <option value="Physique">Physique</option>
+                    <option value="Français">Français</option>
+                    <option value="Anglais">Anglais</option>
+                    <option value="Histoire-Géo">Histoire-Géographie</option>
+                    <option value="SVT">SVT</option>
+                    <option value="Sport">Sport</option>
+                    <option value="Arts">Arts</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><i class="bi bi-briefcase"></i> Statut:</label>
+                <select id="filterStatus" class="filter-select">
+                    <option value="all">Tous</option>
+                    <option value="fulltime">Temps plein</option>
+                    <option value="parttime">Temps partiel</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><i class="bi bi-sort-down"></i> Trier par:</label>
+                <select id="sortBy" class="filter-select">
+                    <option value="name">Nom</option>
+                    <option value="subject">Matière</option>
+                    <option value="experience">Expérience</option>
+                    <option value="hours">Heures/Semaine</option>
+                </select>
+            </div>
+
+            <button class="btn-secondary" id="exportBtn">
+                <i class="bi bi-download"></i> Exporter
+            </button>
+        </div>
+
+        <!-- Teachers Grid View -->
+        <div class="view-toggle">
+            <button class="view-btn active" id="gridViewBtn"><i class="bi bi-grid-3x3-gap"></i> Grille</button>
+            <button class="view-btn" id="tableViewBtn"><i class="bi bi-table"></i> Tableau</button>
+        </div>
+
+        <!-- Grid View -->
+        <div class="teachers-grid" id="teachersGrid">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Table View -->
+        <div class="table-card" id="teachersTable" style="display: none;">
+            <div class="table-header">
+                <h3><i class="bi bi-table"></i> Liste des Enseignants</h3>
+                <div class="table-actions">
+                    <span id="teacherCount">Affichage de 52 enseignants</span>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                            <th>ID</th>
+                            <th>Nom Complet</th>
+                            <th>Matière(s)</th>
+                            <th>Qualification</th>
+                            <th>Expérience</th>
+                            <th>Statut</th>
+                            <th>Heures/Sem</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teachersTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prevPage"><i class="bi bi-chevron-left"></i></button>
+                <span id="pageInfo">Page 1 sur 6</span>
+                <button class="page-btn" id="nextPage"><i class="bi bi-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Teacher Modal -->
+    <div class="modal" id="addTeacherModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="bi bi-person-plus"></i> Ajouter un Nouvel Enseignant</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addTeacherForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom Complet *</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date de Naissance *</label>
+                            <input type="date" name="birthdate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Matière Principale *</label>
+                            <select name="subject" class="form-control" required>
+                                <option value="">Sélectionner...</option>
+                                <option>Mathématiques</option>
+                                <option>Physique</option>
+                                <option>Français</option>
+                                <option>Anglais</option>
+                                <option>Histoire-Géographie</option>
+                                <option>SVT</option>
+                                <option>Sport</option>
+                                <option>Arts</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Matières Secondaires</label>
+                            <input type="text" name="secondarySubjects" class="form-control" placeholder="Séparer par virgule">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Qualification *</label>
+                            <select name="qualification" class="form-control" required>
+                                <option value="">Sélectionner...</option>
+                                <option>Licence</option>
+                                <option>Master</option>
+                                <option>Doctorat</option>
+                                <option>CAPES</option>
+                                <option>Agrégation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Années d'Expérience *</label>
+                            <input type="number" name="experience" class="form-control" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Statut *</label>
+                            <select name="status" class="form-control" required>
+                                <option value="fulltime">Temps plein</option>
+                                <option value="parttime">Temps partiel</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Heures par Semaine *</label>
+                            <input type="number" name="hours" class="form-control" min="1" max="40" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone *</label>
+                            <input type="tel" name="phone" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Adresse</label>
+                            <input type="text" name="address" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Date d'Embauche *</label>
+                            <input type="date" name="hireDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Notes / Spécialités</label>
+                        <textarea name="notes" class="form-control" rows="3" placeholder="Ex: Spécialisé en algèbre, ancien professeur à..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelBtn">Annuler</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="bi bi-check-circle"></i> Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Teacher Details Modal -->
+    <div class="modal" id="viewTeacherModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="bi bi-person-circle"></i> Détails de l'Enseignant</h2>
+                <button class="close-modal" id="closeViewModal">&times;</button>
+            </div>
+            <div class="modal-body" id="teacherDetailsBody">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="enseignants.js"></script>
+</body>
+</html>
